@@ -1,0 +1,44 @@
+'use strict';
+
+module.exports = {
+  up: async (queryInterface, Sequelize) => {
+    await queryInterface.addColumn('Users', 'avatar', {
+      type: Sequelize.STRING,
+      allowNull: true,
+    });
+    
+    await queryInterface.addColumn('Users', 'firstName', {
+      type: Sequelize.STRING(50),
+      allowNull: true,
+    });
+    
+    await queryInterface.addColumn('Users', 'lastName', {
+      type: Sequelize.STRING(50),
+      allowNull: true,
+    });
+    
+    await queryInterface.addColumn('Users', 'bio', {
+      type: Sequelize.TEXT,
+      allowNull: true,
+    });
+    
+    await queryInterface.addColumn('Users', 'passwordResetToken', {
+      type: Sequelize.STRING,
+      allowNull: true,
+    });
+    
+    await queryInterface.addColumn('Users', 'passwordResetExpires', {
+      type: Sequelize.DATE,
+      allowNull: true,
+    });
+  },
+
+  down: async (queryInterface, Sequelize) => {
+    await queryInterface.removeColumn('Users', 'avatar');
+    await queryInterface.removeColumn('Users', 'firstName');
+    await queryInterface.removeColumn('Users', 'lastName');
+    await queryInterface.removeColumn('Users', 'bio');
+    await queryInterface.removeColumn('Users', 'passwordResetToken');
+    await queryInterface.removeColumn('Users', 'passwordResetExpires');
+  }
+};
